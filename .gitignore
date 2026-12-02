@@ -1,0 +1,33 @@
+# Local runtime state for the StackPort UI (keep the directory, ignore its contents)
+stackport/*
+!stackport/.gitkeep
+
+# Terraform
+.terraform/
+.terraform.tfstate.lock.info
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local emulator credentials and certificates
+*.pem
+*.p12
+emulator_credentials
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

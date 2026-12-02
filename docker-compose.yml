@@ -1,0 +1,43 @@
+services:
+  aws-emulator:
+    build:
+      context: .
+      dockerfile: dockerfile
+    mem_limit: 2g
+    ports:
+      - "9297:9297"
+      - "${STACKPORT_PORT:-9298}:8080"
+    volumes:
+      - "${HOME}/.aws/emulator:/home/emulator/.aws/emulator"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --cacert
+        - /home/emulator/.aws/emulator/9297/ca.pem
+        - --fail
+        - --silent
+        - --show-error
+        - --output
+        - /dev/null
+        - https://127.0.0.1:9297/__admin/health
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  aws-emulator-ui:
+    image: davireis/stackport
+    container_name: aws-emulator-ui
+    network_mode: "service:aws-emulator"
+    depends_on:
+      aws-emulator:
+        condition: service_healthy
+    environment:
+      AWS_ENDPOINT_URL: https://localhost:9297
+      AWS_REGION: ap-southeast-2
+      HOME: /root
+      STACKPORT_AWS_EMULATOR_DIR: /home/emulator/.aws/emulator
+      STACKPORT_DATA_DIR: /root/.stackport
+    volumes:
+      - "${HOME}/.aws/emulator:/home/emulator/.aws/emulator:ro"
+      - "./stackport:/root/.stackport"
