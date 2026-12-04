@@ -6,6 +6,8 @@ This kit bundles the official **AWS Emulator**, the **StackPort** web console, a
 
 > **Disclaimer:** This project is unofficial and is not affiliated with, endorsed by, or sponsored by Amazon Web Services, Inc. "AWS" and "Amazon Web Services" are trademarks of Amazon.com, Inc. or its affiliates.
 
+The `/example` folder has a sample project that you can run and test locally. DynamoDB and S3 run on your machine, and event triggers work too. The same project can also be deployed to a real AWS account.
+
 ## What's Inside
 
 ```text
