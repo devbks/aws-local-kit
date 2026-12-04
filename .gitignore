@@ -31,3 +31,7 @@ emulator_credentials
 .DS_Store
 .idea/
 .vscode/
+
+# Example app
+example/node_modules
+example/dist
