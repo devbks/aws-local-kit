@@ -2,7 +2,7 @@
 
 Run a local AWS environment on your laptop for development and testing, without creating resources in a real AWS account.
 
-This kit bundles the official **AWS Emulator**, the **StackPort** web console, and a Terraform helper module (`aws-local-kit`) that keeps local runs separate from production.
+This kit bundles the official **AWS Emulator**, the **StackPort** web console, and a Terraform helper module (`terraform-module`) that keeps local runs separate from production.
 
 > **Disclaimer:** This project is unofficial and is not affiliated with, endorsed by, or sponsored by Amazon Web Services, Inc. "AWS" and "Amazon Web Services" are trademarks of Amazon.com, Inc. or its affiliates.
 
@@ -14,7 +14,7 @@ This kit bundles the official **AWS Emulator**, the **StackPort** web console, a
 ├── dockerfile               # Builds the emulator image
 ├── makefile                 # make up, make down, make logs
 ├── stackport/               # Local UI data
-└── aws-local-kit/           # Terraform helper module
+└── terraform-module/        # Terraform helper module
     ├── main.tf
     └── outputs.tf
 ```
@@ -42,7 +42,7 @@ This kit bundles the official **AWS Emulator**, the **StackPort** web console, a
 
 ## Using It in Your Terraform Project
 
-Add `aws-local-kit` to your repo once, then use Terraform workspaces to choose between local and AWS targets.
+Add `terraform-module` to your repo once, then use Terraform workspaces to choose between local and AWS targets.
 
 ### 1. Wire Up `providers.tf`
 
@@ -52,7 +52,7 @@ locals {
 }
 
 module "local_provider" {
-  source = "git::https://github.com/devbks/aws-local-kit.git//aws-local-kit"
+  source = "git::https://github.com/devbks/aws-local-kit.git//terraform-module"
 }
 
 provider "aws" {

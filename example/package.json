@@ -1,0 +1,30 @@
+{
+  "name": "example-typescript-lambda",
+  "version": "1.0.0",
+  "description": "An example typescript lambda app with S3 and DynamoDB",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --minify --sourcemap --platform=node --target=node22 --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "watch": "tsc --noEmit -w"
+  },
+  "author": {
+    "name": "devbks",
+    "url": "https://bishsh.com"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1184.0",
+    "@aws-sdk/client-s3": "^3.900.0",
+    "@aws-sdk/lib-dynamodb": "^3.1184.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.147",
+    "@types/node": "^22.10.0",
+    "aws-cdk-lib": "2.262.1",
+    "constructs": "^10.4.2",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
